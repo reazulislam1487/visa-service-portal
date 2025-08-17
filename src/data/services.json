@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Tourist Visa",
+    "description": "Allows foreign nationals to visit the country for leisure or sightseeing purposes.",
+    "processingTime": "7-10 business days"
+  },
+  {
+    "id": 2,
+    "name": "Business Visa",
+    "description": "For professionals visiting for business meetings, conferences, or corporate activities.",
+    "processingTime": "10-15 business days"
+  },
+  {
+    "id": 3,
+    "name": "Student Visa",
+    "description": "Issued to students who want to pursue academic courses or programs abroad.",
+    "processingTime": "15-20 business days"
+  },
+  {
+    "id": 4,
+    "name": "Work Visa",
+    "description": "Required for foreign nationals employed by a company in the host country.",
+    "processingTime": "20-30 business days"
+  },
+  {
+    "id": 5,
+    "name": "Transit Visa",
+    "description": "Short-term visa for travelers passing through the country en route to another destination.",
+    "processingTime": "3-5 business days"
+  },
+  {
+    "id": 6,
+    "name": "Family Visa",
+    "description": "For family members joining a relative residing in the country.",
+    "processingTime": "15-25 business days"
+  },
+  {
+    "id": 7,
+    "name": "Medical Visa",
+    "description": "Issued to patients seeking medical treatment in the host country.",
+    "processingTime": "7-12 business days"
+  }
+]
