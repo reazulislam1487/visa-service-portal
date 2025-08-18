@@ -12,9 +12,11 @@ export default function ServicesPage() {
   useEffect(() => {
     let filtered = servicesData;
 
-    // Filter by type
+    // Filter by type (actually inside name)
     if (filter) {
-      filtered = filtered.filter((s) => s.type === filter);
+      filtered = filtered.filter((s) =>
+        s.name.toLowerCase().includes(filter.toLowerCase())
+      );
     }
 
     // Search by name
@@ -53,6 +55,10 @@ export default function ServicesPage() {
             <option value="tourist">Tourist</option>
             <option value="business">Business</option>
             <option value="student">Student</option>
+            <option value="work">Work</option>
+            <option value="transit">Transit</option>
+            <option value="family">Family</option>
+            <option value="medical">Medical</option>
           </select>
         </div>
 

@@ -3,23 +3,44 @@
 import { useState, useEffect } from "react";
 import ProgressBar from "./ProgressBar";
 
+const steps = [
+  "Form Submitted",
+  "Documents Verified",
+  "Payment Done",
+  "Visa Approved",
+  "Passport Issued",
+];
+
 export default function ApplicationForm() {
   const [name, setName] = useState("");
   const [passport, setPassport] = useState("");
   const [visaType, setVisaType] = useState("");
-  const [completedSteps, setCompletedSteps] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState<string[]>([]);
 
   // Load saved data from localStorage
   useEffect(() => {
     const saved = localStorage.getItem("application");
     if (saved) {
       const data = JSON.parse(saved);
+
       setName(data.name || "");
       setPassport(data.passport || "");
       setVisaType(data.visaType || "");
-      setCompletedSteps(data.completedSteps || 0);
+      // Ensure completedSteps is always an array
+      setCompletedSteps(
+        Array.isArray(data.completedSteps) ? data.completedSteps : []
+      );
     }
   }, []);
+
+  // Toggle completed steps
+  const toggleStep = (step: string) => {
+    if (completedSteps.includes(step)) {
+      setCompletedSteps(completedSteps.filter((s) => s !== step));
+    } else {
+      setCompletedSteps([...completedSteps, step]);
+    }
+  };
 
   // Save application to localStorage
   const handleSave = () => {
@@ -65,28 +86,42 @@ export default function ApplicationForm() {
         <label className="block text-gray-700 dark:text-gray-200 mb-1">
           Visa Type
         </label>
-        <input
-          type="text"
+        <select
           value={visaType}
           onChange={(e) => setVisaType(e.target.value)}
           className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
-        />
+        >
+          <option value="">Select Visa Type</option>
+          <option value="Tourist">Tourist</option>
+          <option value="Business">Business</option>
+          <option value="Student">Student</option>
+        </select>
       </div>
 
       {/* Completed Steps */}
       <div className="mb-6">
-        <label className="block text-gray-700 dark:text-gray-200 mb-1">
-          Completed Steps: {completedSteps}
+        <label className="block text-gray-700 dark:text-gray-200 mb-2 font-semibold">
+          Completed Steps
         </label>
-        <input
-          type="range"
-          min={0}
-          max={5}
-          value={completedSteps}
-          onChange={(e) => setCompletedSteps(Number(e.target.value))}
-          className="w-full"
-        />
-        <ProgressBar completed={completedSteps} total={5} />
+        <div className="space-y-1 mb-4">
+          {steps.map((step) => (
+            <label
+              key={step}
+              className="flex items-center gap-2 text-gray-700 dark:text-gray-300"
+            >
+              <input
+                type="checkbox"
+                checked={completedSteps.includes(step)}
+                onChange={() => toggleStep(step)}
+                className="accent-blue-500"
+              />
+              {step}
+            </label>
+          ))}
+        </div>
+
+        {/* Progress Bar */}
+        <ProgressBar completed={completedSteps.length} total={steps.length} />
       </div>
 
       {/* Save Button */}
