@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <main className="bg-gray-50 dark:bg-gray-900 min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-blue-600 dark:bg-blue-800">
+      <section className="relative bg-blue-600 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 py-20 sm:py-32 flex flex-col-reverse lg:flex-row items-center gap-8">
           {/* Text Content */}
           <div className="text-center lg:text-left lg:w-1/2">
